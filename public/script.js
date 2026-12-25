@@ -1,5 +1,5 @@
 // ==========================================================
-// PROMPTLENS BY BORNALABS - JAVASCRIPT CLIENT CONTROLLER
+// SPARKLENS - JAVASCRIPT CLIENT CONTROLLER
 // Direct Gemini Vision 3.6 API + Hybrid Cloud Backend Fallback
 // ==========================================================
 

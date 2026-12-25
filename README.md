@@ -1,6 +1,6 @@
-# 🚀 Earnify Prompt Detector Pro (Web & Cloud Ready)
+# 🔮 SparkLens — AI Video to Master Prompt Generator
 
-An ultra-modern, high-converting AI SaaS web application to reverse-engineer viral videos into production-ready AI video prompts and reusable **Niche Master Prompt templates** using Google Gemini 2.5 Flash Vision.
+An ultra-modern, high-converting AI SaaS web application to reverse-engineer viral videos into production-ready AI video prompts and reusable **Niche Master Prompt templates** using Google Gemini Vision (gemini-3.6-flash with automatic fallback to 2.5 / 2.0 / 1.5 Flash).
 
 ---
 
@@ -69,7 +69,7 @@ Open your browser at: **`http://localhost:5000`**
 ## 📂 File Structure
 
 ```
-Earnify Prompt Detector Pro/
+SparkLens/
 │
 ├── 📄 app.py                     # Production Flask server & Gemini API endpoints
 ├── 📄 prompts.py                 # System templates for video reverse-engineering

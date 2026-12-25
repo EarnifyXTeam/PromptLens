@@ -1,5 +1,5 @@
 /* ==========================================================
-   PROMPTLENS BY BORNALABS - DESIGN SYSTEM & STYLES
+   SPARKLENS - DESIGN SYSTEM & STYLES
    Aesthetic: Ultra-Modern Dark Glassmorphic AI SaaS
    ========================================================== */
 
@@ -125,7 +125,7 @@ body {
 }
 
 /* ==========================================================
-   NAVIGATION BAR (PROMPTLENS BY BORNALABS)
+   NAVIGATION BAR (SPARKLENS)
    ========================================================== */
 .navbar {
   position: sticky;
@@ -1270,7 +1270,7 @@ body {
 }
 
 /* ==========================================================
-   FOOTER (REDESIGNED SAAS GRADE BY BORNALABS)
+   FOOTER
    ========================================================== */
 .footer {
   border-top: 1px solid var(--border-subtle);

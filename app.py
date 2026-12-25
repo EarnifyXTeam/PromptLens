@@ -1,5 +1,5 @@
 # ==========================================================
-# PROMPTLENS BY BORNALABS - CLOUD & LOCAL BACKEND
+# SPARKLENS - CLOUD & LOCAL BACKEND
 # Backend: Flask + Google GenAI SDK (Gemini Vision)
 # ==========================================================
 
@@ -48,7 +48,7 @@ if not IS_VERCEL:
         pass
 
 logging.basicConfig(level=logging.INFO, format=log_format, handlers=handlers)
-logger = logging.getLogger("PromptLens")
+logger = logging.getLogger("SparkLens")
 
 # Top-level Flask app declaration for Vercel & WSGI servers
 template_dir = os.path.join(BASE_DIR, "templates")
@@ -126,7 +126,11 @@ def serve_static_files(filename):
     mimetype = "text/css" if filename.endswith(".css") else ("application/javascript" if filename.endswith(".js") else None)
     
     for folder in lookup_dirs:
-        target = os.path.join(folder, filename)
+        base = os.path.realpath(folder)
+        target = os.path.realpath(os.path.join(base, filename))
+        # Block path traversal (../) outside the static folders
+        if not (target == base or target.startswith(base + os.sep)):
+            continue
         if os.path.exists(target) and os.path.isfile(target):
             try:
                 with open(target, "r", encoding="utf-8") as f:
@@ -141,7 +145,7 @@ def serve_static_files(filename):
 def health():
     return jsonify({
         "status": "healthy",
-        "service": "PromptLens by BornaLabs",
+        "service": "SparkLens",
         "version": "3.6.0",
         "has_server_key": bool(get_server_default_key())
     })
@@ -340,6 +344,6 @@ def analyze_video():
 
 if __name__ == "__main__":
     logger.info("=" * 60)
-    logger.info(f"Starting PromptLens on port {PORT}...")
+    logger.info(f"Starting SparkLens on port {PORT}...")
     logger.info("=" * 60)
     app.run(host="0.0.0.0", port=PORT, debug=False)
