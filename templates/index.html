@@ -2139,6 +2139,125 @@ input[type="password"]:focus,input[type="text"]:focus{outline:2px solid rgba(103
   .footer-bottom-container{justify-content:center;text-align:center}
 }
 
+
+/* ===== HEADER V3: one clean row, no wrapping (Suraj feedback 2026-12-25) ===== */
+.navbar{max-width:1220px;border-radius:20px}
+.top-strip{padding:7px 16px;font-size:12px}
+.nav-container{flex-wrap:nowrap;gap:20px;padding:11px 16px}
+.nav-brand{flex:0 0 auto;gap:12px}
+.brand-badge-icon{width:46px;height:46px;border-radius:14px;flex:0 0 auto}
+.brand-title{font-size:23px;white-space:nowrap}
+.brand-subtitle{white-space:nowrap;font-size:11px}
+.nav-links{flex:0 1 auto;margin:0 auto}
+.nav-links a{padding:8px 13px;font-size:13px}
+.nav-actions{flex:0 0 auto;flex-wrap:nowrap;gap:10px}
+.nav-btn{white-space:nowrap;padding:10px 15px;border-radius:13px;font-size:13.5px}
+.hero-section{padding-top:46px}
+@media (max-width:1120px){.nav-links{display:none}.nav-actions{margin-left:auto}}
+@media (max-width:640px){
+  .navbar{width:calc(100% - 16px);top:8px;margin-top:8px;border-radius:17px}
+  .top-strip{font-size:11px;padding:7px 10px}
+  .nav-container{gap:10px;padding:10px 12px}
+  .brand-badge-icon{width:42px;height:42px}
+  .brand-title{font-size:20px}
+  .brand-subtitle{display:none}
+  .brand-lab-badge{display:none}
+  .nav-btn{padding:9px 12px;font-size:13px}
+}
+@media (max-width:420px){.join-label{display:none}.btn-label{max-width:86px;overflow:hidden;text-overflow:ellipsis}}
+
+
+/* ==========================================================
+   DESIGN V4 — deeper 3D + premium footer (2026-12-25)
+   ========================================================== */
+/* starfield + aurora depth */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 14%,rgba(165,243,252,.8),transparent 60%),
+    radial-gradient(1.4px 1.4px at 34% 64%,rgba(240,171,252,.75),transparent 60%),
+    radial-gradient(1.1px 1.1px at 62% 42%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1.8px 1.8px at 90% 58%,rgba(196,181,253,.85),transparent 60%),
+    radial-gradient(1.2px 1.2px at 6% 82%,rgba(103,232,249,.75),transparent 60%),
+    radial-gradient(1.3px 1.3px at 48% 88%,rgba(255,255,255,.65),transparent 60%),
+    radial-gradient(1.5px 1.5px at 24% 40%,rgba(253,224,171,.7),transparent 60%)}
+.navbar,.hero-section,.studio-container,.footer{position:relative;z-index:2}
+.navbar{z-index:200}
+
+/* floating sparks in hero scene */
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;z-index:4;pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#f0abfc 45%,transparent 72%);
+  box-shadow:0 0 16px 4px rgba(240,171,252,.55);animation:spark-float 5s ease-in-out infinite}
+.s1{left:8%;top:6%}.s2{left:46%;top:-2%;animation-delay:.7s;background:radial-gradient(circle,#fff 0,#67e8f9 45%,transparent 72%);box-shadow:0 0 16px 4px rgba(103,232,249,.55)}
+.s3{right:6%;top:22%;animation-delay:1.3s}.s4{left:30%;bottom:16%;animation-delay:1.9s}
+.s5{right:34%;top:2%;animation-delay:2.4s;background:radial-gradient(circle,#fff 0,#fda4af 45%,transparent 72%);box-shadow:0 0 16px 4px rgba(253,164,175,.5)}
+.s6{left:-2%;top:52%;animation-delay:.4s}.s7{right:2%;bottom:34%;animation-delay:2.9s}
+.s8{left:58%;bottom:4%;animation-delay:1.6s;background:radial-gradient(circle,#fff 0,#a78bfa 45%,transparent 72%)}
+@keyframes spark-float{0%,100%{transform:translateY(0) scale(1);opacity:.95}50%{transform:translateY(-22px) scale(.72);opacity:.55}}
+
+/* hero scene depth */
+.hero-3d{filter:drop-shadow(0 44px 54px rgba(0,0,0,.45))}
+.lens-core::before{content:"";position:absolute;inset:-26px;border-radius:50%;
+  border:1.5px solid rgba(103,232,249,.4);animation:ring-pulse 3.6s ease-out infinite}
+@keyframes ring-pulse{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.phone-3d::after{content:"";position:absolute;left:6%;right:-14%;bottom:-46px;height:44px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);filter:blur(7px);z-index:-1}
+.prompt-card-3d{overflow:hidden}
+.prompt-card-3d::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.17) 48%,transparent 64%);
+  transform:translateX(-130%);animation:shine 5.2s ease-in-out infinite}
+.float-chip{transform:translateZ(46px)}
+
+/* cards: light edge + hover glow */
+.studio-card,.preset-card,.step-card,.mode-card-item{position:relative}
+.studio-card::before,.preset-card::before,.step-card::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(196,181,253,.85),rgba(103,232,249,.85),transparent);pointer-events:none}
+.mode-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;font-size:25px;
+  background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.04));
+  border:1px solid rgba(196,181,253,.4);
+  box-shadow:0 10px 22px rgba(0,0,0,.42),0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);
+  transform:perspective(500px) rotateX(9deg) rotateY(-8deg)}
+.preset-card{overflow:hidden}
+.preset-card::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(92deg,#7c3aed,#db2777,#f97316,#06b6d4);background-size:220% 100%;
+  animation:grad-slide 6s ease-in-out infinite alternate}
+.drop-zone{background-image:radial-gradient(520px 240px at 50% 0%,rgba(124,58,237,.3),transparent 70%),
+  repeating-linear-gradient(45deg,rgba(167,139,250,.045) 0 14px,transparent 14px 28px)}
+.hero-stat{position:relative;overflow:hidden}
+.hero-stat::after{content:"";position:absolute;inset:auto -20% -62% -20%;height:76px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(124,58,237,.5),transparent);filter:blur(9px)}
+
+/* ===== FOOTER V4 ===== */
+.footer{padding-top:10px}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#7c3aed,#db2777,#06b6d4,transparent)}
+.footer-cta{transform-style:preserve-3d;will-change:transform;
+  background:linear-gradient(155deg,rgba(64,44,140,.92),rgba(18,12,56,.95) 58%,rgba(8,20,52,.95));
+  box-shadow:0 54px 110px rgba(0,0,0,.66),0 24px 60px rgba(124,58,237,.32),inset 0 1px 0 rgba(255,255,255,.24)}
+.footer-cta::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(120deg,#a78bfa,#f0abfc,#67e8f9,#fda4af,#a78bfa);background-size:260% 260%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:border-flow 7s linear infinite}
+@keyframes border-flow{to{background-position:260% 0}}
+.footer-cta::after{content:"✦ ✦ ✦";position:absolute;top:20px;right:28px;color:rgba(240,171,252,.75);
+  font-size:15px;letter-spacing:12px;animation:spark-float 4.6s ease-in-out infinite}
+.footer-cta h2{text-shadow:0 22px 50px rgba(219,39,119,.38)}
+.footer-wordmark{background:linear-gradient(180deg,rgba(196,181,253,.34),rgba(124,58,237,.05) 78%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;
+  -webkit-mask-image:linear-gradient(180deg,#000 42%,transparent 96%);
+          mask-image:linear-gradient(180deg,#000 42%,transparent 96%)}
+.footer-container{gap:38px}
+.footer-col-title{position:relative;padding-bottom:11px}
+.footer-col-title::after{content:"";position:absolute;left:0;bottom:0;width:38px;height:3px;border-radius:3px;
+  background:linear-gradient(92deg,#db2777,#06b6d4);box-shadow:0 4px 12px rgba(219,39,119,.5)}
+.footer-links a{padding:5px 10px;margin-left:-10px;border-radius:10px}
+.footer-links a:hover{background:linear-gradient(92deg,rgba(124,58,237,.34),rgba(6,182,212,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+.footer-socials a:hover{background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(219,39,119,.42))}
+.footer-logo{box-shadow:0 14px 30px rgba(124,58,237,.55),0 4px 0 #4c1d95,inset 0 2px 3px rgba(255,255,255,.55)}
+.footer-bottom-bar{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media (max-width:560px){.footer-cta::after{display:none}.spark{display:none}}
+
 </style>
 </head>
 
@@ -2180,10 +2299,6 @@ input[type="password"]:focus,input[type="text"]:focus{outline:2px solid rgba(103
       </nav>
 
       <div class="nav-actions">
-        <div class="status-pill online">
-          <span class="status-dot"></span>
-          <span class="status-text">Gemini Vision Live</span>
-        </div>
         <button class="nav-btn api-btn" id="openApiModalBtn">
           <span class="btn-icon">&#128273;</span>
           <span class="btn-label" id="apiKeyStatusLabel">API Key</span>
@@ -2232,7 +2347,7 @@ input[type="password"]:focus,input[type="text"]:focus{outline:2px solid rgba(103
       </div>
     </div>
 
-      <div class="hero-3d" aria-hidden="true">
+      <div class="hero-3d" aria-hidden="true"><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span><span class="spark s7"></span><span class="spark s8"></span>
         <div class="lens-orbit orbit-a"></div>
         <div class="lens-orbit orbit-b"></div>
         <div class="lens-core"></div>
@@ -3510,7 +3625,7 @@ Write a structured, variable-based master prompt enclosed in quotation marks tha
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (fine && !reduced) {
-    document.querySelectorAll('.studio-card, .preset-card, .mode-card-item').forEach(function (el) {
+    document.querySelectorAll('.studio-card, .preset-card, .mode-card-item, .footer-cta, .step-card').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5;
